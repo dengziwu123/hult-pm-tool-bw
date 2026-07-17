@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hult Momentum helps the cohort track project progress, PRs, blockers, and wins in one motivating workspace."
+    />
+    <title>Hult Momentum</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <div class="shell">
+      <header class="hero card">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Cohort workspace for project momentum
+          </div>
+          <h1>Hult Momentum</h1>
+          <p class="lede">
+            A lively project management home for the cohort: progress tracking,
+            PR visibility, peer support, and a little friendly competition to
+            help everyone finish strong.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary" data-action="run-demo">Run Maya demo</button>
+            <button class="secondary" data-action="reset-demo">Reset demo data</button>
+          </div>
+
+          <div class="hero-note" id="status-message" aria-live="polite"></div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="ring card inset">
+            <div class="ring-chart" id="completion-ring" aria-hidden="true"></div>
+            <div>
+              <p class="label">Cohort completion</p>
+              <strong id="completion-value">0%</strong>
+              <span id="completion-subcopy">60 people, one shared finish line</span>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <article class="metric card inset">
+              <p class="label">Active this week</p>
+              <strong id="active-value">0</strong>
+              <span id="active-subcopy">updates, PRs, and reviews</span>
+            </article>
+            <article class="metric card inset">
+              <p class="label">PRs linked</p>
+              <strong id="prs-value">0</strong>
+              <span id="prs-subcopy">from the program repo</span>
+            </article>
+            <article class="metric card inset">
+              <p class="label">Peer helps</p>
+              <strong id="helps-value">0</strong>
+              <span id="helps-subcopy">blockers cleared together</span>
+            </article>
+            <article class="metric card inset">
+              <p class="label">Days to showcase</p>
+              <strong id="days-value">0</strong>
+              <span id="days-subcopy">until the cohort review</span>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="board column">
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="label">Momentum board</p>
+                <h2>Stage funnel</h2>
+              </div>
+              <div class="pill-row" id="stage-pills"></div>
+            </div>
+            <div class="funnel" id="stage-funnel"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="label">People to watch</p>
+                <h2>Cohort snapshot</h2>
+              </div>
+              <div class="pill-row" id="filter-pills"></div>
+            </div>
+            <div class="people-grid" id="people-grid"></div>
+          </article>
+
+          <article class="card split">
+            <div>
+              <p class="label">Shared repo pulse</p>
+              <h2>Recent PRs and reviews</h2>
+              <div class="feed" id="pr-feed"></div>
+            </div>
+            <div>
+              <p class="label">Peer support</p>
+              <h2>Blockers and helpers</h2>
+              <div class="support" id="support-feed"></div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="sidebar column">
+          <article class="card sticky">
+            <div class="section-heading">
+              <div>
+                <p class="label">Demo spotlight</p>
+                <h2 id="selected-name">Maya Rivera</h2>
+              </div>
+              <span class="status" id="selected-stage">Building</span>
+            </div>
+
+            <div class="selected-meta" id="selected-meta"></div>
+
+            <div class="action-stack">
+              <button class="action" data-action="advance-stage">Move stage forward</button>
+              <button class="action" data-action="link-pr">Link PR #142</button>
+              <button class="action" data-action="award-badge">Award momentum badge</button>
+              <button class="action" data-action="offer-help">Mark as helped by peer</button>
+            </div>
+
+            <div class="callout">
+              <strong>Why this wins the vote</strong>
+              <p>
+                It shows real project progress, makes PRs visible without being
+                heavy, and nudges the cohort toward helpful momentum instead of
+                silent drop-off.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="label">Leaderboard</p>
+                <h2>Friendly competition</h2>
+              </div>
+              <span class="subtle" id="leaderboard-note">Top 8 by points</span>
+            </div>
+            <div class="leaderboard" id="leaderboard"></div>
+          </article>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
